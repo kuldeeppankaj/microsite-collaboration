@@ -1,0 +1,73 @@
+/**
+ * Document Library - editor-only styles.
+ *
+ * The card grid preview uses the same classes as render.php, so its appearance
+ * comes from style.css. Only the editing affordances live here.
+ */
+
+/* the cards are spans in the editor, so clicks select the block */
+.editor-styles-wrapper .document-library__card {
+	cursor: default;
+}
+
+/* upload button below the grid */
+.document-library-editor__add {
+	margin-top: 12px;
+}
+
+/* ---------- inspector: per-file rows ---------- */
+
+.document-library-editor__note {
+	margin: 0 0 12px;
+	font-size: 12px;
+	font-style: normal;
+	color: #757575;
+}
+
+.document-library-editor__row {
+	margin: 0 0 16px;
+	padding: 12px;
+	border: 1px solid #e0e0e0;
+	border-radius: 2px;
+	background: #fff;
+}
+
+.document-library-editor__row:last-child {
+	margin-bottom: 0;
+}
+
+.document-library-editor__row-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.document-library-editor__row-name {
+	min-width: 0;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.document-library-editor__row-type {
+	flex: 0 0 auto;
+	padding: 2px 8px;
+	border-radius: 99px;
+	background: #f0f0f0;
+	font-size: 11px;
+	color: #555;
+	white-space: nowrap;
+}
+
+.document-library-editor__row-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+/* push Remove to the right of the reorder arrows */
+.document-library-editor__row-actions > button:last-child {
+	margin-left: auto;
+}

@@ -1,0 +1,631 @@
+/**
+ * Site Search - frontend styles (also loaded in the editor canvas).
+ *
+ * GENERATED from the Heroic KB Search stylesheet:
+ *   plugins/ht-knowledge-base/blocks/v2/build/kb-search/style-index.css
+ *
+ * The ONLY change is the block wrapper class:
+ *   .wp-block-heroickb-search -> .wp-block-knowall-child-site-search
+ *
+ * Every inner class name is the plugin's own (.heroickb-sb-inputwrapper,
+ * .heroickb-searchresults, .heroickb-sb-searchresult and the rest), and
+ * render.php emits exactly those - so the layout, spacing, shadows and states
+ * are the plugin's values verbatim rather than reproduced by hand.
+ *
+ * Do not hand-tune values here; re-generate if the plugin's stylesheet changes.
+ * Additions specific to this block are appended at the end, clearly marked.
+ */
+
+.wp-block-knowall-child-site-search:not(.is-style-wp-default) input:focus,
+.wp-block-knowall-child-site-search:not(.is-style-wp-default) select:focus,
+.wp-block-knowall-child-site-search:not(.is-style-wp-default) button:focus {
+	outline:none;
+	box-shadow:none;
+	border-color:rgba(0,0,0,0);
+}
+
+
+.wp-block-knowall-child-site-search:not(.is-style-wp-default) select:focus-visible,
+.wp-block-knowall-child-site-search:not(.is-style-wp-default) button:focus-visible {
+	outline:2px solid currentColor;
+	outline-offset:-2px;
+}
+
+.wp-block-knowall-child-site-search .kb-search-live-region {
+	position:absolute !important;
+	width:1px;
+	height:1px;
+	overflow:hidden;
+	clip:rect(1px, 1px, 1px, 1px);
+	clip-path:inset(50%);
+	white-space:nowrap;
+}
+
+.wp-block-knowall-child-site-search {
+	color:#000;
+	width:100%;
+	box-sizing:border-box;
+}
+
+.wp-block-knowall-child-site-search * {
+	box-sizing:border-box;
+}
+
+.wp-block-knowall-child-site-search input[type=text],
+.wp-block-knowall-child-site-search select {
+	background-image:none;
+	background-position:initial;
+	margin:0;
+	line-height:inherit;
+	font-family:inherit;
+	font-size:inherit;
+	border-radius:inherit;
+	vertical-align:middle;
+}
+
+.wp-block-knowall-child-site-search input[type=text]::-moz-placeholder,
+.wp-block-knowall-child-site-search select::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search input[type=text]::placeholder,
+.wp-block-knowall-child-site-search select::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search.loading .heroickb-sb-inputwrapper input[type=text] {
+	background:url(data:image/svg+xml;
+	base64,PHN2ZyB3aWR0aD0nMzJweCcgaGVpZ2h0PSczMnB4JyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCIgY2xhc3M9InVpbC1kZWZhdWx0Ij48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0ibm9uZSIgY2xhc3M9ImJrIj48L3JlY3Q+PHJlY3QgIHg9JzQ2LjUnIHk9JzQwJyB3aWR0aD0nNycgaGVpZ2h0PScyMCcgcng9JzUnIHJ5PSc1JyBmaWxsPScjOTk5OTk5JyB0cmFuc2Zvcm09J3JvdGF0ZSgwIDUwIDUwKSB0cmFuc2xhdGUoMCAtMzApJz4gIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9J29wYWNpdHknIGZyb209JzEnIHRvPScwJyBkdXI9JzFzJyBiZWdpbj0nMHMnIHJlcGVhdENvdW50PSdpbmRlZmluaXRlJy8+PC9yZWN0PjxyZWN0ICB4PSc0Ni41JyB5PSc0MCcgd2lkdGg9JzcnIGhlaWdodD0nMjAnIHJ4PSc1JyByeT0nNScgZmlsbD0nIzk5OTk5OScgdHJhbnNmb3JtPSdyb3RhdGUoMzAgNTAgNTApIHRyYW5zbGF0ZSgwIC0zMCknPiAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0nb3BhY2l0eScgZnJvbT0nMScgdG89JzAnIGR1cj0nMXMnIGJlZ2luPScwLjA4MzMzMzMzMzMzMzMzMzMzcycgcmVwZWF0Q291bnQ9J2luZGVmaW5pdGUnLz48L3JlY3Q+PHJlY3QgIHg9JzQ2LjUnIHk9JzQwJyB3aWR0aD0nNycgaGVpZ2h0PScyMCcgcng9JzUnIHJ5PSc1JyBmaWxsPScjOTk5OTk5JyB0cmFuc2Zvcm09J3JvdGF0ZSg2MCA1MCA1MCkgdHJhbnNsYXRlKDAgLTMwKSc+ICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSdvcGFjaXR5JyBmcm9tPScxJyB0bz0nMCcgZHVyPScxcycgYmVnaW49JzAuMTY2NjY2NjY2NjY2NjY2NjZzJyByZXBlYXRDb3VudD0naW5kZWZpbml0ZScvPjwvcmVjdD48cmVjdCAgeD0nNDYuNScgeT0nNDAnIHdpZHRoPSc3JyBoZWlnaHQ9JzIwJyByeD0nNScgcnk9JzUnIGZpbGw9JyM5OTk5OTknIHRyYW5zZm9ybT0ncm90YXRlKDkwIDUwIDUwKSB0cmFuc2xhdGUoMCAtMzApJz4gIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9J29wYWNpdHknIGZyb209JzEnIHRvPScwJyBkdXI9JzFzJyBiZWdpbj0nMC4yNXMnIHJlcGVhdENvdW50PSdpbmRlZmluaXRlJy8+PC9yZWN0PjxyZWN0ICB4PSc0Ni41JyB5PSc0MCcgd2lkdGg9JzcnIGhlaWdodD0nMjAnIHJ4PSc1JyByeT0nNScgZmlsbD0nIzk5OTk5OScgdHJhbnNmb3JtPSdyb3RhdGUoMTIwIDUwIDUwKSB0cmFuc2xhdGUoMCAtMzApJz4gIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9J29wYWNpdHknIGZyb209JzEnIHRvPScwJyBkdXI9JzFzJyBiZWdpbj0nMC4zMzMzMzMzMzMzMzMzMzMzcycgcmVwZWF0Q291bnQ9J2luZGVmaW5pdGUnLz48L3JlY3Q+PHJlY3QgIHg9JzQ2LjUnIHk9JzQwJyB3aWR0aD0nNycgaGVpZ2h0PScyMCcgcng9JzUnIHJ5PSc1JyBmaWxsPScjOTk5OTk5JyB0cmFuc2Zvcm09J3JvdGF0ZSgxNTAgNTAgNTApIHRyYW5zbGF0ZSgwIC0zMCknPiAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0nb3BhY2l0eScgZnJvbT0nMScgdG89JzAnIGR1cj0nMXMnIGJlZ2luPScwLjQxNjY2NjY2NjY2NjY2NjdzJyByZXBlYXRDb3VudD0naW5kZWZpbml0ZScvPjwvcmVjdD48cmVjdCAgeD0nNDYuNScgeT0nNDAnIHdpZHRoPSc3JyBoZWlnaHQ9JzIwJyByeD0nNScgcnk9JzUnIGZpbGw9JyM5OTk5OTknIHRyYW5zZm9ybT0ncm90YXRlKDE4MCA1MCA1MCkgdHJhbnNsYXRlKDAgLTMwKSc+ICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSdvcGFjaXR5JyBmcm9tPScxJyB0bz0nMCcgZHVyPScxcycgYmVnaW49JzAuNXMnIHJlcGVhdENvdW50PSdpbmRlZmluaXRlJy8+PC9yZWN0PjxyZWN0ICB4PSc0Ni41JyB5PSc0MCcgd2lkdGg9JzcnIGhlaWdodD0nMjAnIHJ4PSc1JyByeT0nNScgZmlsbD0nIzk5OTk5OScgdHJhbnNmb3JtPSdyb3RhdGUoMjEwIDUwIDUwKSB0cmFuc2xhdGUoMCAtMzApJz4gIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9J29wYWNpdHknIGZyb209JzEnIHRvPScwJyBkdXI9JzFzJyBiZWdpbj0nMC41ODMzMzMzMzMzMzMzMzM0cycgcmVwZWF0Q291bnQ9J2luZGVmaW5pdGUnLz48L3JlY3Q+PHJlY3QgIHg9JzQ2LjUnIHk9JzQwJyB3aWR0aD0nNycgaGVpZ2h0PScyMCcgcng9JzUnIHJ5PSc1JyBmaWxsPScjOTk5OTk5JyB0cmFuc2Zvcm09J3JvdGF0ZSgyNDAgNTAgNTApIHRyYW5zbGF0ZSgwIC0zMCknPiAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0nb3BhY2l0eScgZnJvbT0nMScgdG89JzAnIGR1cj0nMXMnIGJlZ2luPScwLjY2NjY2NjY2NjY2NjY2NjZzJyByZXBlYXRDb3VudD0naW5kZWZpbml0ZScvPjwvcmVjdD48cmVjdCAgeD0nNDYuNScgeT0nNDAnIHdpZHRoPSc3JyBoZWlnaHQ9JzIwJyByeD0nNScgcnk9JzUnIGZpbGw9JyM5OTk5OTknIHRyYW5zZm9ybT0ncm90YXRlKDI3MCA1MCA1MCkgdHJhbnNsYXRlKDAgLTMwKSc+ICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSdvcGFjaXR5JyBmcm9tPScxJyB0bz0nMCcgZHVyPScxcycgYmVnaW49JzAuNzVzJyByZXBlYXRDb3VudD0naW5kZWZpbml0ZScvPjwvcmVjdD48cmVjdCAgeD0nNDYuNScgeT0nNDAnIHdpZHRoPSc3JyBoZWlnaHQ9JzIwJyByeD0nNScgcnk9JzUnIGZpbGw9JyM5OTk5OTknIHRyYW5zZm9ybT0ncm90YXRlKDMwMCA1MCA1MCkgdHJhbnNsYXRlKDAgLTMwKSc+ICA8YW5pbWF0ZSBhdHRyaWJ1dGVOYW1lPSdvcGFjaXR5JyBmcm9tPScxJyB0bz0nMCcgZHVyPScxcycgYmVnaW49JzAuODMzMzMzMzMzMzMzMzMzNHMnIHJlcGVhdENvdW50PSdpbmRlZmluaXRlJy8+PC9yZWN0PjxyZWN0ICB4PSc0Ni41JyB5PSc0MCcgd2lkdGg9JzcnIGhlaWdodD0nMjAnIHJ4PSc1JyByeT0nNScgZmlsbD0nIzk5OTk5OScgdHJhbnNmb3JtPSdyb3RhdGUoMzMwIDUwIDUwKSB0cmFuc2xhdGUoMCAtMzApJz4gIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9J29wYWNpdHknIGZyb209JzEnIHRvPScwJyBkdXI9JzFzJyBiZWdpbj0nMC45MTY2NjY2NjY2NjY2NjY2cycgcmVwZWF0Q291bnQ9J2luZGVmaW5pdGUnLz48L3JlY3Q+PC9zdmc+) no-repeat 100% center;
+	background-size:16px 16px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper {
+	display:flex;
+	align-items:center;
+	padding:0px 8px;
+	overflow:hidden;
+	width:100%;
+	box-sizing:border-box;
+	min-height:48px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper>* {
+	margin:0;
+	vertical-align:middle;
+	line-height:1.5;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .select-container {
+	display:flex;
+	align-items:center;
+	position:relative;
+	flex-shrink:0;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .select-container>div:last-child {
+	display:flex;
+	align-items:center;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__select {
+	-webkit-appearance:none;
+	-moz-appearance:none;
+	appearance:none;
+	border:none;
+	border-style:none;
+	outline:none;
+	background-color:rgba(0,0,0,0);
+	padding:6px 40px 6px 10px;
+	min-width:200px;
+	color:inherit;
+	height:100%;
+	box-shadow:none;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+	line-height:1.5;
+	font-size:inherit;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__select:focus {
+	outline:none;
+	border:none;
+	box-shadow:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__select:hover {
+	border:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__select {
+	background-image:none;
+	background-position:initial;
+	border-radius:0;
+	-webkit-appearance:none;
+	-moz-appearance:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat {
+	border:none;
+	width:100%;
+	background:unset;
+	color:inherit;
+	box-shadow:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat:focus {
+	outline:none;
+	box-shadow:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat:focus::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat:focus::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat {
+	padding:1rem 2.5rem 1rem .5rem;
+	flex:1;
+	align-self:stretch;
+	display:flex;
+	align-items:center;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input {
+	border:none;
+	width:100%;
+	background:unset;
+	color:inherit;
+	box-shadow:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input:focus {
+	outline:none;
+	box-shadow:none;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input:focus::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input:focus::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input {
+	max-width:100%;
+	padding:1rem 2.5rem 1rem 1rem;
+	flex:1;
+	align-self:stretch;
+	display:flex;
+	align-items:center;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn {
+	background:#c1bec1;
+	border:none;
+	border-radius:99px;
+	display:flex;
+	justify-content:center;
+	align-items:center;
+	align-self:center;
+	aspect-ratio:1/1;
+	height:35px;
+	outline:none;
+	padding:unset;
+	width:35px;
+	flex-shrink:0;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn:hover {
+	cursor:pointer;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn svg {
+	height:80%;
+	min-width:20px;
+	height:20px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn svg path {
+	fill:#1a1a1a;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb {
+	border:none;
+	position:relative;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat {
+	position:absolute;
+	width:100%;
+	top:8px;
+	left:0;
+	z-index:50;
+	max-height:40vh;
+	overflow-y:auto;
+	box-shadow:inset 0 0 .5px 1px hsla(0,0%,100%,.075),0 .9px 1.5px rgba(0,0,0,.03),0 3.1px 5.5px rgba(0,0,0,.08),0 14px 25px rgba(0,0,0,.12);
+	border-radius:3px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresult__noresults,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresult__noresults {
+	padding:1rem;
+	text-align:center;
+	background-color:rgba(0,0,0,0);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresult__noresults-content,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresult__noresults-content {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	color:inherit;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresult__noresults-title,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresult__noresults-title {
+	color:inherit;
+	font-size:90%;
+	opacity:.8;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresults__error,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresults__error {
+	padding:10px;
+	color:#d63638;
+	text-align:center;
+	font-size:90%;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresults__message,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresults__message {
+	padding:1rem;
+	text-align:center;
+	background-color:rgba(0,0,0,0);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresults__message-content,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresults__message-content {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:.5rem;
+	color:inherit;
+	font-size:90%;
+	opacity:.8;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-searchresults__message-text,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-searchresults__message-text {
+	color:inherit;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-loading,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-loading {
+	display:inline-block;
+	width:16px;
+	height:16px;
+	border:2px solid rgba(0,0,0,0);
+	border-top-color:currentColor;
+	border-radius:50%;
+	animation:heroickb-spin .8s linear infinite;
+	flex-shrink:0;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-sb-showall>a,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-sb-showall>a {
+	display:block;
+	padding:.5rem 1rem;
+	text-decoration:none;
+	text-align:center;
+	color:#1a1a1a;
+	font-size:90%;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-sb-showall>a:hover,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-sb-showall>a:hover {
+	background:#fafafa;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults .heroickb-sb-showall>a.is-active,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat .heroickb-sb-showall>a.is-active {
+	background:#f0f0f0;
+	outline:2px solid currentColor;
+	outline-offset:-2px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults::-webkit-scrollbar,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat::-webkit-scrollbar {
+	width:16px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults::-webkit-scrollbar-track,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat::-webkit-scrollbar-track {
+	background-color:hsla(230,13%,9%,0);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults::-webkit-scrollbar-thumb,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat::-webkit-scrollbar-thumb {
+	border:4px solid rgba(0,0,0,0);
+	background-clip:content-box;
+	border-radius:50em;
+	background-color:hsla(230,13%,9%,.125);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults::-webkit-scrollbar-thumb:hover,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat::-webkit-scrollbar-thumb:hover {
+	background-color:hsla(230,13%,9%,.2);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult:first-child>a {
+	padding-top:1rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult:last-child>a {
+	padding-bottom:1rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult>a {
+	display:block;
+	padding:1rem;
+	text-decoration:none;
+	color:inherit;
+	position:relative;
+	padding-left:3rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult>a:hover {
+	background-color:rgba(0,0,0,.05);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult>a.is-active {
+	background-color:rgba(0,0,0,.08);
+	outline:2px solid currentColor;
+	outline-offset:-2px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult__icon {
+	position:absolute;
+	left:1rem;
+	top:1.3rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult__icon svg {
+	width:18px;
+	height:18px;
+	display:block;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult__title {
+	color:inherit;
+	font-weight:500;
+	font-size:100%;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult__excerpt {
+	color:inherit;
+	font-size:85%;
+	margin-top:.25rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult__excerpt p {
+	margin:0;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon:first-child>a {
+	padding-top:1rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon:last-child>a {
+	padding-bottom:1rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon>a {
+	display:block;
+	padding:1rem;
+	text-decoration:none;
+	color:inherit;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon>a:hover {
+	background-color:rgba(0,0,0,.05);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon>a.is-active {
+	background-color:rgba(0,0,0,.08);
+	outline:2px solid currentColor;
+	outline-offset:-2px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon__title {
+	color:inherit;
+	font-weight:500;
+	font-size:100%;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon__excerpt {
+	color:inherit;
+	font-size:85%;
+	margin-top:.25rem;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-sb-searchresult_wo_icon__excerpt p {
+	margin:0;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper>* {
+	margin:0;
+	vertical-align:middle;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper input,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper select {
+	background-image:none;
+	border-radius:inherit;
+	box-shadow:none;
+	line-height:1.5;
+	font-size:inherit;
+	vertical-align:middle;
+	-webkit-appearance:none;
+	-moz-appearance:none;
+	appearance:none;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__select,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input_wo_cat {
+	line-height:1.5;
+	font-size:inherit;
+	vertical-align:middle;
+	align-self:center;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__select::-moz-placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input::-moz-placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input_wo_cat::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__select::placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input::placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input_wo_cat::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__select:focus::-moz-placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input:focus::-moz-placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input_wo_cat:focus::-moz-placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__select:focus::placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input:focus::placeholder,
+body .wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .heroickb-sb-inputwrapper__input_wo_cat:focus::placeholder {
+	color:#b3b3b3;
+	opacity:1;
+}
+
+@media(max-width: 782px){.heroickb-searchresults{margin-right:30px}}
+
+@media(max-width: 600px){.heroickb-searchresults{margin-right:10px}.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper{display:flex;min-height:44px}.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__select{min-width:30%;text-overflow:ellipsis;white-space:nowrap}}
+
+.wp-block-knowall-child-site-search .heroickb-searchresults,
+.wp-block-knowall-child-site-search .heroickb-searchresults__wo-cat {
+	background-color:#fff;
+	color:#000;
+}
+
+.wp-block-knowall-child-site-search .heroickb-searchresults .heroickb-sb-showall>a,
+.wp-block-knowall-child-site-search .heroickb-searchresults__wo-cat .heroickb-sb-showall>a {
+	color:#000;
+}
+
+.wp-block-knowall-child-site-search .heroickb-searchresults .heroickb-sb-showall>a:hover,
+.wp-block-knowall-child-site-search .heroickb-searchresults__wo-cat .heroickb-sb-showall>a:hover {
+	background:#f5f5f5;
+}
+
+.wp-block-knowall-child-site-search .heroickb-searchresults .heroickb-searchresult__noresults,
+.wp-block-knowall-child-site-search .heroickb-searchresults__wo-cat .heroickb-searchresult__noresults {
+	color:#000;
+}
+
+@keyframes heroickb-spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+/**
+* ---------------------------------------------------------------------------
+* Additions specific to this block.
+*
+* Everything above is the plugin's stylesheet verbatim. These four rules cover
+* markup the KB block has no equivalent for: results grouped under type
+* headings, and the small type label on a row.
+* ---------------------------------------------------------------------------
+*/
+
+/* group heading above each set of results */
+.wp-block-knowall-child-site-search .site-search__heading {
+	padding: 0.6rem 1rem 0.3rem;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: #8a8a8a;
+}
+
+.wp-block-knowall-child-site-search .site-search__group {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* the content type or taxonomy label on a row */
+.wp-block-knowall-child-site-search .site-search__meta {
+	display: inline-block;
+	margin-top: 0.3rem;
+	padding: 2px 8px;
+	border-radius: 99px;
+	background: #f4f5f5;
+	color: #666666;
+	font-size: 11px;
+	line-height: 1.6;
+	white-space: nowrap;
+}
+
+/* a taxonomy row is one line, so its label sits inline with the name */
+.wp-block-knowall-child-site-search .site-search__item--term > a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.wp-block-knowall-child-site-search .site-search__item--term .site-search__meta {
+	margin-top: 0;
+	flex: 0 0 auto;
+}
+
+/* the live region is announced, never seen */
+.wp-block-knowall-child-site-search .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

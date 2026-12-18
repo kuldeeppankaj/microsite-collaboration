@@ -1,0 +1,245 @@
+/**
+ * Site Search - editor-only styles.
+ *
+ * GENERATED from the Heroic KB Search editor stylesheet:
+ *   plugins/ht-knowledge-base/blocks/v2/build/kb-search/index.css
+ *
+ * The ONLY change is the block wrapper class:
+ *   .wp-block-heroickb-search -> .wp-block-knowall-child-site-search
+ *
+ * The plugin's .kb-color-panel and .color-popup rules are omitted: those style
+ * its own custom colour picker components in the inspector, which this block
+ * does not use.
+ *
+ * This is what gives the editor preview its 48px minimum height and the same
+ * selected / hover outlines as the KB block - values that were missing when the
+ * editor CSS was written by hand.
+ *
+ * Do not hand-tune values here; re-generate if the plugin's stylesheet changes.
+ */
+
+.wp-block-knowall-child-site-search {
+	width:100%;
+	box-sizing:border-box;
+}
+
+.wp-block-knowall-child-site-search input:focus,
+.wp-block-knowall-child-site-search select:focus,
+.wp-block-knowall-child-site-search button:focus {
+	outline:none;
+	box-shadow:none;
+	border-color:rgba(0,0,0,0);
+}
+
+.wp-block-knowall-child-site-search.is-selected {
+	position:relative;
+}
+
+.wp-block-knowall-child-site-search.is-selected::before {
+	content:"";
+	position:absolute;
+	top:-2px;
+	left:-2px;
+	right:-2px;
+	bottom:-2px;
+	border:2px solid #007cba;
+	border-radius:2px;
+	pointer-events:none;
+	z-index:9;
+	box-shadow:0 0 0 1px rgba(0,124,186,.4);
+}
+
+.wp-block-knowall-child-site-search:not(.is-selected):hover {
+	position:relative;
+}
+
+.wp-block-knowall-child-site-search:not(.is-selected):hover::before {
+	content:"";
+	position:absolute;
+	top:-2px;
+	left:-2px;
+	right:-2px;
+	bottom:-2px;
+	border:1px dashed #007cba;
+	opacity:.4;
+	border-radius:2px;
+	pointer-events:none;
+	z-index:9;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper {
+	display:flex;
+	align-items:center;
+	width:100%;
+	box-sizing:border-box;
+	min-height:48px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper input,
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper select {
+	background-color:rgba(0,0,0,0);
+	border:none;
+	box-shadow:none;
+	outline:none;
+	font-size:inherit;
+	line-height:1.5;
+	font-family:inherit;
+	vertical-align:middle;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper input:focus,
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper select:focus {
+	box-shadow:none;
+	outline:none;
+	border-color:rgba(0,0,0,0);
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper select {
+	padding:6px 40px 6px 10px;
+	text-indent:1px;
+	text-overflow:"";
+	background-position:initial;
+	margin:0;
+	border-radius:inherit;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input,
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__input_wo_cat {
+	padding:6px 10px;
+	flex:1;
+	border:none;
+	background-color:rgba(0,0,0,0);
+	align-self:stretch;
+	display:flex;
+	align-items:center;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	border:none;
+	cursor:pointer;
+	padding:0;
+	background-color:rgba(0,0,0,0);
+	height:35px;
+	width:35px;
+	flex-shrink:0;
+	aspect-ratio:1/1;
+	border-radius:99px;
+	align-self:center;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn svg {
+	height:80%;
+	min-width:20px;
+	height:20px;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .select-container {
+	display:flex;
+	align-items:center;
+	position:relative;
+	flex-shrink:0;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper .select-container>div:last-child {
+	display:flex;
+	align-items:center;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb {
+	border:none;
+	position:relative;
+}
+
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults,
+.wp-block-knowall-child-site-search .heroickb-sb .heroickb-searchresults__wo-cat {
+	position:absolute;
+	width:100%;
+	top:8px;
+	left:0;
+	z-index:50;
+	max-height:40vh;
+	overflow-y:auto;
+	background-color:rgba(0,0,0,0);
+	box-shadow:inset 0 0 .5px 1px hsla(0,0%,100%,.075),0 .9px 1.5px rgba(0,0,0,.03),0 3.1px 5.5px rgba(0,0,0,.08),0 14px 25px rgba(0,0,0,.12);
+	border-radius:3px;
+}
+
+.wp-block-knowall-child-site-search select,
+.heroickb-sb-inputwrapper__select {
+	appearance:none !important;
+	-webkit-appearance:none !important;
+	-moz-appearance:none !important;
+	background-image:none !important;
+	color:var(--hkb-search-select-color, #1e1e1e) !important;
+	font-weight:500 !important;
+	-webkit-text-fill-color:var(--hkb-search-select-color, #1e1e1e) !important;
+}
+
+.wp-block-knowall-child-site-search select:focus,
+.wp-block-knowall-child-site-search select:focus-within,
+.wp-block-knowall-child-site-search select:hover,
+.wp-block-knowall-child-site-search select:active,
+.wp-block-knowall-child-site-search select:disabled,
+.wp-block-knowall-child-site-search select:-webkit-autofill,
+.wp-block-knowall-child-site-search select:-webkit-autofill:hover,
+.wp-block-knowall-child-site-search select:-webkit-autofill:focus,
+.heroickb-sb-inputwrapper__select:focus,
+.heroickb-sb-inputwrapper__select:focus-within,
+.heroickb-sb-inputwrapper__select:hover,
+.heroickb-sb-inputwrapper__select:active,
+.heroickb-sb-inputwrapper__select:disabled,
+.heroickb-sb-inputwrapper__select:-webkit-autofill,
+.heroickb-sb-inputwrapper__select:-webkit-autofill:hover,
+.heroickb-sb-inputwrapper__select:-webkit-autofill:focus {
+	color:var(--hkb-search-select-color, #1e1e1e) !important;
+	font-weight:500 !important;
+	-webkit-text-fill-color:var(--hkb-search-select-color, #1e1e1e) !important;
+	opacity:1 !important;
+}
+
+.wp-block-knowall-child-site-search select::-ms-expand,
+.heroickb-sb-inputwrapper__select::-ms-expand {
+	display:none !important;
+}
+
+.wp-block-knowall-child-site-search select option,
+.heroickb-sb-inputwrapper__select option {
+	color:#1e1e1e !important;
+	background-color:#fff !important;
+	padding:8px 12px;
+	font-weight:normal;
+}
+
+.wp-block-knowall-child-site-search select option:hover,
+.heroickb-sb-inputwrapper__select option:hover {
+	background-color:#f0f0f0 !important;
+	color:#1e1e1e !important;
+}
+
+.wp-block-knowall-child-site-search select option:checked,
+.heroickb-sb-inputwrapper__select option:checked {
+	background-color:#007cba !important;
+	color:#fff !important;
+	font-weight:500;
+}
+
+/* --- specific to this block --- */
+
+/* the preview controls are disabled, so they must not look broken */
+.wp-block-knowall-child-site-search input:disabled,
+.wp-block-knowall-child-site-search select:disabled {
+	cursor: default;
+	opacity: 1;
+	color: inherit;
+	background: none;
+}
+
+.site-search-editor__note {
+	margin: 12px 0 0;
+	font-size: 12px;
+	font-style: normal;
+	color: #757575;
+}

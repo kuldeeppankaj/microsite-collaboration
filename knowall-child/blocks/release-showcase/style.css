@@ -1,0 +1,92 @@
+/**
+ * Releases Showcase - frontend styles (also loaded in the editor canvas).
+ *
+ * GENERATED from the Heroic KB Articles Showcase stylesheet:
+ *   plugins/ht-knowledge-base/blocks/v2/build/kb-articles-showcase/style-index.css
+ *
+ * The ONLY change is the class / custom-property rename:
+ *   .wp-block-heroickb-article-showcase -> .wp-block-knowall-child-release-showcase
+ *   .heroickb-article-widget[-list]     -> .release-showcase[-list]
+ *   .heroickb-article-link              -> .release-showcase-link
+ *   --article-link-color                -> --release-link-color
+ *
+ * Every declaration is the plugin's, verbatim. Do not hand-tune values here;
+ * re-generate if the plugin's stylesheet changes.
+ */
+
+.wp-block-group .wp-block-column .wp-block-knowall-child-release-showcase {
+	padding:unset;
+}
+
+.wp-block-knowall-child-release-showcase {
+	padding:1rem;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase {
+	color:var(--wp--preset--color--text, inherit);
+	--release-link-color: var(--wp--style--color--link, inherit);
+	--release-hover-color: var(--wp--style--color--link, inherit);
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase__empty {
+	margin:0;
+	font-style:italic;
+	opacity:.75;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list {
+	list-style:none;
+	padding:0;
+	margin:0;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list__item {
+	margin-bottom:.5rem;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list .release-showcase-link {
+	display:flex;
+	align-items:center;
+	gap:.5rem;
+	text-decoration:none !important;
+	font-size:inherit;
+	color:var(--release-link-color) !important;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list .release-showcase-link>* {
+	color:inherit !important;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list .release-showcase-link:hover,
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list .release-showcase-link:focus {
+	text-decoration:underline !important;
+	color:var(--release-hover-color) !important;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list__entry-icon {
+	display:inline-flex;
+	align-items:center;
+	line-height:1;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list__entry-icon svg,
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list__entry-icon .release-showcase-icon {
+	display:inline-block;
+	vertical-align:middle;
+	height:1em !important;
+	width:1em !important;
+	fill:currentColor !important;
+}
+
+.wp-block-knowall-child-release-showcase .release-showcase .release-showcase-list__entry-title {
+	color:inherit !important;
+}
+
+.has-link-color .release-showcase-link {
+	color:var(--wp--style--color--link, var(--release-link-color)) !important;
+}
+
+.has-link-color .release-showcase-link:hover,
+.has-link-color .release-showcase-link:focus {
+	color:var(--release-hover-color, var(--wp--style--color--link)) !important;
+}

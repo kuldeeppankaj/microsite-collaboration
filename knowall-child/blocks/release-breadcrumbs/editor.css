@@ -1,0 +1,18 @@
+/**
+ * Release Breadcrumbs - editor-only styles.
+ *
+ * The appearance overrides are NOT here. They live in the child theme's
+ * css/style-blocks.css, which the parent theme enqueues on enqueue_block_assets
+ * (see knowall/inc/fse-mode.php) so they reach the frontend and the editor
+ * canvas alike. A block's own editorStyle is not reliably applied to block
+ * previews inside the Site Editor, which is what left this preview rendering as
+ * a plain numbered list.
+ *
+ * Only the editor-specific interaction difference belongs here.
+ */
+
+/* crumbs are anchors in the preview - keep clicks selecting the block */
+.release-breadcrumbs .release-breadcrumb li a {
+	pointer-events: none;
+	cursor: default;
+}

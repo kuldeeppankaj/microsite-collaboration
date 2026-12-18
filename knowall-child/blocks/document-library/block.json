@@ -1,0 +1,79 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowall-child/document-library",
+	"version": "1.0.0",
+	"title": "Document Library",
+	"category": "releases",
+	"icon": "media-document",
+	"description": "Upload multiple documents, images and videos and display them as a grid of cards that open in a popup viewer.",
+	"keywords": [ "document", "attachment", "file", "pdf", "download", "media", "library", "resources" ],
+	"example": {},
+	"supports": {
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"html": false,
+		"color": {
+			"text": true,
+			"link": true,
+			"background": true,
+			"gradients": false,
+			"enableContrastChecker": false
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"fontFamily": true,
+			"fontWeight": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"textdomain": "knowall-child",
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php",
+	"attributes": {
+		"blockId": {
+			"type": "string"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Guides & Resources"
+		},
+		"columns": {
+			"type": "number",
+			"default": 2
+		},
+		"showIcons": {
+			"type": "boolean",
+			"default": true
+		},
+		"showSubtitles": {
+			"type": "boolean",
+			"default": false
+		},
+		"openIn": {
+			"type": "string",
+			"default": "popup"
+		},
+		"items": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		}
+	}
+}

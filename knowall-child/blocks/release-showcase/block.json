@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowall-child/release-showcase",
+	"version": "1.0.0",
+	"title": "Releases Showcase",
+	"category": "releases",
+	"icon": "list-view",
+	"description": "Display a curated list of releases, such as related or latest.",
+	"keywords": [ "release", "related", "latest", "list" ],
+	"example": {
+		"attributes": {
+			"postsToShow": 3
+		}
+	},
+	"supports": {
+		"anchor": false,
+		"align": false,
+		"html": false,
+		"color": {
+			"text": true,
+			"link": true,
+			"background": false,
+			"gradients": false,
+			"enableContrastChecker": false
+		},
+		"spacing": {
+			"margin": false,
+			"padding": false
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"fontFamily": true,
+			"fontStyle": true,
+			"fontWeight": true
+		}
+	},
+	"usesContext": [
+		"postId"
+	],
+	"textdomain": "knowall-child",
+	"editorScript": "file:./editor.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"postsToShow": {
+			"type": "number",
+			"default": 5
+		},
+		"releaseType": {
+			"type": "string",
+			"default": "related"
+		},
+		"showReleaseIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"style": {
+			"type": "object"
+		}
+	}
+}

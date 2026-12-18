@@ -1,0 +1,707 @@
+/**
+ * Release Category Card - frontend styles (also loaded in the editor canvas).
+ *
+ * Ported from the Heroic KB Category Card stylesheet
+ * (plugins/ht-knowledge-base/blocks/v2/build/kb-category-card/style-index.css)
+ * with the heroickb- prefixes renamed to release-. Behaviour is kept
+ * deliberately identical - notably:
+ *
+ *   - text colour NEVER changes on hover; only the card background tints
+ *   - every text element uses `color: inherit`, so nothing picks up the
+ *     theme's link colour and nothing shifts when the card is hovered
+ *   - links never underline, enforced with a body-scoped rule
+ *
+ * Card variants:
+ *   --type-simple     borderless, bottom rule per card (the home page grid)
+ *   --type-top-icon   icon above the title
+ *   --type-left-icon  icon beside the title
+ */
+
+.release-category-card {
+	--release-card-divider: #e6e6e6;
+	--release-card-hover-bg: rgba(0, 0, 0, 0.03);
+	--release-category-icon-size: 48px;
+	container: release-category-card / inline-size;
+}
+
+/**
+* Backgrounds and borders are applied per card by the renderer, so core's
+* wrapper-level classes must not paint the section as well.
+*/
+.release-category-card:where(.has-background) {
+	background: none;
+}
+
+.release-category-card:where(.has-border-color) {
+	border: none;
+}
+
+/* ---------- links: never underlined, never recoloured ---------- */
+
+.release-category-card a {
+	text-decoration: none;
+	border: none;
+}
+
+.release-category-card a:hover,
+.release-category-card a:focus,
+.release-category-card a:visited,
+.release-category-card a:active {
+	border: none;
+	text-decoration: none;
+}
+
+.release-category-card a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	text-decoration: none;
+}
+
+/* the body prefix is needed to beat theme link styles, which are body-scoped */
+body .release-category-card a,
+body .release-category-card a:hover,
+body .release-category-card a:focus,
+body .release-category-card a:visited,
+body .release-category-card a:active,
+body .release-category-card .release-categories-list__item,
+body .release-category-card .release-categories-list__item:hover,
+body .release-category-card .release-categories-list__item:focus,
+body .release-category-card .release-categories-list__item:visited,
+body .release-category-card .release-categories-list__item:active {
+	text-decoration: none;
+}
+
+/**
+* The parent theme sets a blanket `a:hover { background:#f5f5f5 !important;
+* color:#333 !important }`. Because an entire card is a single <a>, that rule
+* repaints the card text on hover and outranks any non-important declaration.
+*
+* The KB block only escapes it because the theme ships a matching override for
+* its own class; this block needs its own. !important is required here purely
+* to cancel !important - the card keeps its inherited colour, and the hover
+* background is handled solely by the tint rule further down.
+*/
+body .release-category-card a:hover,
+body .release-category-card a:hover .release-categories-list__item-title,
+body .release-category-card a:hover .release-categories-list__item-post-excerpt-entry,
+body .release-category-card a:hover .release-categories-list__item-post-excerpt-count,
+body .release-category-card .release-categories-list__item:hover,
+body .release-category-card .release-categories-list__item:hover * {
+	color: inherit !important;
+	background-color: transparent !important;
+}
+
+/* ---------- grid ---------- */
+
+.release-category-card .release-categories-list {
+	display: grid;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.release-category-card .release-categories-list > li {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.release-category-card .release-categories-list > li:not(.release-categories-list__item) {
+	display: flex;
+	flex-direction: column;
+}
+
+.release-category-card .release-categories-list > li:not(.release-categories-list__item) > .release-categories-list__item {
+	flex: 1 1 auto;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.release-categories-list--column-1 { grid-template-columns: repeat(1, 1fr); }
+.release-categories-list--column-2 { grid-template-columns: repeat(2, 1fr); }
+.release-categories-list--column-3 { grid-template-columns: repeat(3, 1fr); }
+.release-categories-list--column-4 { grid-template-columns: repeat(4, 1fr); }
+
+/**
+* Responsive column steps.
+*
+* The reference stylesheet jumps straight from one column (<=500px) to the full
+* authored grid, which leaves 501-800px - tablet portrait, where most of this
+* block's traffic lands - rendering 3 and 4 column grids in strips too narrow
+* to read. These steps add the missing middle tier:
+*
+*   <= 500px          1 column (flex)
+*   501px - 767px     2 columns max, tighter gap
+*   768px - 1024px    3 columns max (tablet landscape)
+*   > 1024px          grid as authored
+*
+* Boundaries match the parent theme's own 768/1024 breakpoints so the block
+* reflows in step with the surrounding page rather than against it.
+*/
+
+/* single column on narrow containers */
+@container release-category-card (max-width: 500px) {
+	.release-category-card .release-categories-list {
+		display: flex;
+		flex-direction: column;
+	}
+}
+
+/* tablet portrait: never more than 2 columns */
+@container release-category-card (min-width: 501px) and (max-width: 767px) {
+	.release-category-card .release-categories-list--column-3,
+	.release-category-card .release-categories-list--column-4 {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	/**
+	* The gap arrives as an inline custom property, so redefining the variable
+	* tightens spacing here without !important - and without discarding the
+	* editor's chosen value, which still applies at wider widths.
+	*/
+	.release-category-card .release-categories-list {
+		--release-card-gap: 1.25rem;
+	}
+}
+
+/* tablet landscape: cap at 3 columns */
+@container release-category-card (min-width: 768px) and (max-width: 1024px) {
+	.release-category-card .release-categories-list--column-4 {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* shared tablet adjustments, both portrait and landscape */
+@container release-category-card (max-width: 1024px) {
+	/* icons scale down so they stop dominating the narrower card */
+	.release-category-card {
+		--release-category-icon-size: 40px;
+	}
+
+	/* clamp descriptions in dense grids so rows stay even */
+	.release-category-card .release-categories-list--column-3 .release-categories-list__item-post-excerpt-entry,
+	.release-category-card .release-categories-list--column-4 .release-categories-list__item-post-excerpt-entry {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		overflow: hidden;
+	}
+
+	/* the oversized current-category title needs to come down on tablet */
+	.release-category-card .release-categories-list__item h2.release-categories-list__is-category-page,
+	.release-category-card .release-categories-list__item h3.release-categories-list__is-category-page,
+	.release-category-card .release-categories-list__item h4.release-categories-list__is-category-page,
+	.release-category-card .release-categories-list__item h5.release-categories-list__is-category-page,
+	.release-category-card .release-categories-list__item h6.release-categories-list__is-category-page {
+		font-size: 1.375rem;
+	}
+
+	/**
+	* The simple variant strips top/left/right padding, so its only breathing
+	* room is the bottom padding above the divider - keep a floor on it so
+	* tablet rows do not collapse onto their own rules.
+	*/
+	.release-categories-list--simple .release-categories-list__item,
+	.release-categories-list--type-simple .release-categories-list__item {
+		--release-card-pad-bottom: 0.75rem;
+	}
+
+	/* left-icon cards: tighten the icon gutter to give the text more room */
+	.release-categories-list--type-left-icon.release-categories-list--has-icons .release-categories-list__item {
+		grid-column-gap: 0.75rem;
+	}
+}
+
+/**
+* Fallback for browsers without container queries. Viewport widths are used
+* here, so the numbers sit slightly wider than the container-query equivalents
+* to account for page padding either side of the block.
+*/
+@supports not (container-type: inline-size) {
+	@media (max-width: 579px) {
+		.release-category-card .release-categories-list {
+			display: flex;
+			flex-direction: column;
+		}
+	}
+
+	@media (min-width: 580px) and (max-width: 767px) {
+		.release-category-card .release-categories-list--column-3,
+		.release-category-card .release-categories-list--column-4 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.release-category-card .release-categories-list {
+			--release-card-gap: 1.25rem;
+		}
+	}
+
+	@media (min-width: 768px) and (max-width: 1024px) {
+		.release-category-card .release-categories-list--column-4 {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (max-width: 1024px) {
+		.release-category-card {
+			--release-category-icon-size: 40px;
+		}
+
+		.release-category-card .release-categories-list--column-3 .release-categories-list__item-post-excerpt-entry,
+		.release-category-card .release-categories-list--column-4 .release-categories-list__item-post-excerpt-entry {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 3;
+			line-clamp: 3;
+			overflow: hidden;
+		}
+
+		.release-category-card .release-categories-list__item h2.release-categories-list__is-category-page,
+		.release-category-card .release-categories-list__item h3.release-categories-list__is-category-page,
+		.release-category-card .release-categories-list__item h4.release-categories-list__is-category-page,
+		.release-category-card .release-categories-list__item h5.release-categories-list__is-category-page,
+		.release-category-card .release-categories-list__item h6.release-categories-list__is-category-page {
+			font-size: 1.375rem;
+		}
+	}
+}
+
+/* ---------- card ---------- */
+
+.release-category-card .release-categories-list__item {
+	color: inherit;
+	margin: 0;
+	text-decoration: none;
+	border: none;
+}
+
+.release-category-card .release-categories-list__item:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.release-category-card .release-categories-list__item {
+		transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out;
+	}
+}
+
+/**
+* The only hover effect: the card background tints. Text colour is untouched.
+* Scoped to cards that are genuinely links, so the current-category card
+* (a plain li) never lights up.
+*
+* !important is required to reinstate the background that the theme-override
+* block above has to strip - and to beat the theme's own
+* `a:hover { background:#f5f5f5 !important }`. The body prefix and full
+* selector keep this ahead of that reset in the cascade.
+*/
+body .release-category-card a.release-categories-list__item:hover {
+	background-color: var(--release-card-hover-bg, rgba(0, 0, 0, 0.03)) !important;
+}
+
+/**
+* Headings inherit colour, so they never take the theme's link colour and
+* never shift on hover. The explicit __item-title selector is included
+* alongside the element selectors because the heading level is configurable
+* (h2-h6), so the class is the reliable hook.
+*/
+.release-category-card .release-categories-list__item-title,
+.release-category-card .release-categories-list__item h2,
+.release-category-card .release-categories-list__item h3,
+.release-category-card .release-categories-list__item h4,
+.release-category-card .release-categories-list__item h5,
+.release-category-card .release-categories-list__item h6 {
+	font-weight: bold;
+	font-family: inherit;
+	margin: 0 0 0.5rem;
+	padding: 0;
+	color: inherit;
+}
+
+.release-category-card .release-categories-list__item h2.release-categories-list__is-category-page,
+.release-category-card .release-categories-list__item h3.release-categories-list__is-category-page,
+.release-category-card .release-categories-list__item h4.release-categories-list__is-category-page,
+.release-category-card .release-categories-list__item h5.release-categories-list__is-category-page,
+.release-category-card .release-categories-list__item h6.release-categories-list__is-category-page {
+	font-size: 1.75rem;
+}
+
+/* the inline count badge beside a title */
+.release-category-card .release-categories-list__item h2 span,
+.release-category-card .release-categories-list__item h3 span,
+.release-category-card .release-categories-list__item h4 span,
+.release-category-card .release-categories-list__item h5 span,
+.release-category-card .release-categories-list__item h6 span {
+	font-size: 0.8em;
+	color: inherit;
+	opacity: 0.8;
+	font-weight: normal;
+	margin-left: 6px;
+}
+
+.release-category-card .release-categories-list__item-post {
+	min-width: 0;
+}
+
+/* ---------- description and count ---------- */
+
+.release-category-card .release-categories-list__item-post-excerpt {
+	display: flex;
+}
+
+.release-category-card .release-categories-list__item-post-excerpt > div {
+	width: 100%;
+}
+
+.release-category-card .release-categories-list__item-post-excerpt--after-title {
+	flex-direction: column;
+}
+
+.release-category-card .release-categories-list__item-post-excerpt--after-title .release-categories-list__item-post-excerpt-count {
+	margin-bottom: 1rem;
+	font-size: 0.8em;
+	color: inherit;
+	opacity: 0.8;
+}
+
+/* count below the description: reverse order rather than reordering children */
+.release-category-card .release-categories-list__item-post-excerpt--below-description {
+	flex-direction: column-reverse;
+}
+
+.release-category-card .release-categories-list__item-post-excerpt--below-description .release-categories-list__item-post-excerpt-entry {
+	margin-bottom: 1rem;
+}
+
+.release-category-card .release-categories-list__item-post-excerpt--below-description .release-categories-list__item-post-excerpt-count {
+	margin-bottom: 1rem;
+	font-size: 0.8em;
+	color: inherit;
+	opacity: 0.8;
+}
+
+.release-category-card .release-categories-list__item-post-excerpt-entry p:first-child { margin-top: 0; }
+.release-category-card .release-categories-list__item-post-excerpt-entry p:last-child { margin-bottom: 0; }
+
+/* ---------- text alignment ---------- */
+
+.release-categories-list--align-left   { text-align: left; }
+.release-categories-list--align-center { text-align: center; }
+.release-categories-list--align-right  { text-align: right; }
+
+/* ---------- icons ---------- */
+
+.release-category-card .release-categories-list__item-icon {
+	width: 100%;
+	margin-bottom: 1rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: var(--icon-position, flex-start);
+}
+
+.release-category-card .release-categories-list__item-icon:empty {
+	display: none;
+}
+
+.release-category-card .release-categories-list__item-icon svg {
+	min-width: var(--release-category-icon-size);
+	max-height: var(--release-category-icon-size);
+	display: inline-block;
+	vertical-align: middle;
+	color: unset !important;
+}
+
+.release-category-card .release-categories-list__item-icon img {
+	width: var(--release-category-icon-size);
+	height: var(--release-category-icon-size);
+	max-width: var(--release-category-icon-size);
+	max-height: var(--release-category-icon-size);
+	object-fit: contain;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+/* top icon */
+.release-categories-list--type-top-icon.release-categories-list--has-icons .release-categories-list__item {
+	display: flex;
+	flex-direction: column;
+}
+
+.release-categories-list--type-top-icon .release-categories-list__item-icon {
+	display: flex;
+	flex-direction: column;
+	justify-content: var(--icon-position, flex-start);
+}
+
+/* left icon */
+.release-categories-list--type-left-icon.release-categories-list--has-icons .release-categories-list__item {
+	display: flex;
+	grid-column-gap: 1rem;
+}
+
+.release-categories-list--type-left-icon.release-categories-list--has-icons .release-categories-list__item-post {
+	width: 100%;
+}
+
+.release-categories-list--type-left-icon .release-categories-list__item-icon {
+	display: flex;
+	flex-direction: column;
+	justify-content: var(--icon-position, flex-start);
+	max-width: 40px;
+	margin-bottom: 0;
+}
+
+.release-categories-list--type-left-icon .release-categories-list__item-icon:empty {
+	display: none;
+}
+
+/* ---------- simple variant (matches the home page grid) ---------- */
+
+/**
+* Padding is dropped on three sides so the bottom rule spans the full column
+* and the hover tint sits flush with the text rather than inset in a box.
+* The renderer emits padding as per-side variables, so these override the
+* inline value without needing !important.
+*/
+.release-categories-list--simple .release-categories-list__item,
+.release-categories-list--type-simple .release-categories-list__item {
+	display: flex;
+	flex-direction: column;
+	--release-card-pad-top: 0;
+	--release-card-pad-left: 0;
+	--release-card-pad-right: 0;
+	border-bottom: 1px solid var(--release-card-divider, #e6e6e6);
+}
+
+/* ---------- subcategory tiles ---------- */
+
+body .release-category-card .release-categories-list--subcategories a.release-categories-list__item:hover {
+	background-color: var(--release-card-hover-bg, rgba(0, 0, 0, 0.03)) !important;
+}
+
+.release-categories-list--subcategories .release-categories-list__item h2,
+.release-categories-list--subcategories .release-categories-list__item h3,
+.release-categories-list--subcategories .release-categories-list__item h4,
+.release-categories-list--subcategories .release-categories-list__item h5,
+.release-categories-list--subcategories .release-categories-list__item h6 {
+	font-size: 1.15rem;
+	font-weight: 600;
+}
+
+/* ---------- current category card on an archive ---------- */
+
+/* not a link, so it must not look interactive */
+.release-categories-list__item--current-category {
+	cursor: default;
+}
+
+.release-categories-list__item--current-category:hover {
+	background: rgba(0, 0, 0, 0) !important;
+}
+
+/* ---------- cards with a release list ---------- */
+
+.release-categories-list--stretch,
+.release-category-card .release-categories-list:has(.release-categories-list__item--has-releases) {
+	align-items: stretch;
+}
+
+.release-category-card .release-categories-list__item--has-releases {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	padding-bottom: 1em;
+	border-bottom: 1px solid var(--release-card-divider, #e6e6e6);
+}
+
+.release-category-card .release-categories-list__item-header {
+	display: flex;
+	flex-direction: row;
+	align-items: flex-start;
+	color: inherit;
+	margin-bottom: 1em;
+	text-decoration: none;
+	border: none;
+}
+
+.release-category-card .release-categories-list__item-header:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	text-decoration: none;
+}
+
+.release-category-card .release-categories-list__item-header:hover {
+	opacity: 0.9;
+}
+
+.release-category-card .release-categories-list__item-header .release-categories-list__item-icon {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	flex-shrink: 0;
+	width: var(--release-category-icon-size);
+	min-width: var(--release-category-icon-size);
+	margin-bottom: 0;
+	margin-right: 1em;
+}
+
+.release-category-card .release-categories-list__item-header .release-categories-list__item-icon svg,
+.release-category-card .release-categories-list__item-header .release-categories-list__item-icon img {
+	width: var(--release-category-icon-size);
+	height: var(--release-category-icon-size);
+	object-fit: contain;
+}
+
+.release-category-card .release-categories-list__item-header .release-categories-list__item-post {
+	flex: 1;
+	width: 100%;
+}
+
+.release-category-card .release-categories-list__item-header .release-categories-list__item-post h2,
+.release-category-card .release-categories-list__item-header .release-categories-list__item-post h3,
+.release-category-card .release-categories-list__item-header .release-categories-list__item-post h4,
+.release-category-card .release-categories-list__item-header .release-categories-list__item-post h5,
+.release-category-card .release-categories-list__item-header .release-categories-list__item-post h6 {
+	margin-bottom: 0.25rem;
+}
+
+.release-categories-list--type-top-icon .release-categories-list__item-header {
+	flex-direction: column;
+}
+
+.release-categories-list--type-top-icon .release-categories-list__item-header .release-categories-list__item-icon {
+	width: 100%;
+	min-width: auto;
+	margin-right: 0;
+	margin-bottom: 1rem;
+}
+
+/* ---------- release list ---------- */
+
+.release-category-card .release-list-wrapper {
+	display: flex;
+	flex-direction: row;
+	margin-top: 0;
+}
+
+.release-category-card .release-categories-list--has-icons .release-list-wrapper {
+	padding-left: calc(var(--release-category-icon-size) + 1em);
+}
+
+.release-categories-list--type-top-icon.release-categories-list--has-icons .release-list-wrapper {
+	padding-left: 0;
+}
+
+.release-category-card .release-categories-list__item--has-releases .release-list-wrapper--view-all {
+	margin-top: auto;
+	padding-top: 0.5em;
+}
+
+.release-category-card .release-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	flex: 1;
+}
+
+.release-category-card .release-list li {
+	position: relative;
+	display: block;
+	margin: 0 0 0.25em;
+	padding: 0 0 0 24px;
+	line-height: 1.4;
+}
+
+.release-category-card .release-list li:last-child {
+	margin-bottom: 0;
+}
+
+.release-category-card .release-list li:before {
+	display: inline-block;
+	position: absolute;
+	top: 2px;
+	left: 0;
+	content: url("data:image/svg+xml;charset=UTF-8, %3Csvg xmlns=%27http://www.w3.org/2000/svg%27 height=%2716%27 width=%2716%27 viewBox=%270 0 384 512%27 fill=%27%23666%27%3E%3Cpath d=%27M288 248v28c0 6.6-5.4 12-12 12H108c-6.6 0-12-5.4-12-12v-28c0-6.6 5.4-12 12-12h168c6.6 0 12 5.4 12 12zm-12 72H108c-6.6 0-12 5.4-12 12v28c0 6.6 5.4 12 12 12h168c6.6 0 12-5.4 12-12v-28c0-6.6-5.4-12-12-12zm108-188.1V464c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V48C0 21.5 21.5 0 48 0h204.1C264.8 0 277 5.1 286 14.1L369.9 98c9 8.9 14.1 21.2 14.1 33.9zm-128-80V128h76.1L256 51.9zM336 464V176H232c-13.3 0-24-10.7-24-24V48H48v416h288z%27/%3E%3C/svg%3E");
+	height: 16px;
+	width: 16px;
+}
+
+.release-category-card .release-list li a {
+	color: inherit;
+	font-weight: normal;
+	text-decoration: none;
+	border: none;
+}
+
+.release-category-card .release-list li a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.release-category-card .release-list li a {
+		transition: color 0.15s ease-in-out, opacity 0.15s ease-in-out;
+	}
+}
+
+.release-category-card .release-list li a:hover {
+	opacity: 0.7;
+}
+
+/* ---------- view all link ---------- */
+
+.release-category-card .release-category__view-all {
+	display: block;
+	position: relative;
+	margin-top: 1em;
+	padding-left: 24px;
+	font-size: 1em;
+	color: inherit;
+	font-weight: normal;
+	text-decoration: none;
+	border: none;
+}
+
+.release-category-card .release-category__view-all:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.release-category-card .release-category__view-all {
+		transition: color 0.15s ease-in-out, opacity 0.15s ease-in-out;
+	}
+}
+
+.release-category-card .release-category__view-all:hover {
+	opacity: 0.7;
+}
+
+.release-category-card .release-category__view-all:before {
+	display: inline-block;
+	position: absolute;
+	top: 0;
+	left: 0;
+	content: url("data:image/svg+xml;charset=UTF-8, %3Csvg xmlns=%27http://www.w3.org/2000/svg%27 height=%2714%27 width=%2714%27 viewBox=%270 0 512 512%27 fill=%27%23666%27%3E%3Cpath d=%27M504 256a248 248 0 10-496 0 248 248 0 00496 0zm-448 0a200 200 0 11400 0 200 200 0 01-400 0zm72 20v-40c0-7 5-12 12-12h116v-67c0-11 13-16 21-8l99 99c4 4 4 12 0 17l-99 99c-8 7-21 2-21-9v-67H140c-7 0-12-5-12-12z%27/%3E%3C/svg%3E");
+	height: 14px;
+	width: 14px;
+}
+
+/* ---------- accessibility ---------- */
+
+.release-category-card .release-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

@@ -1,0 +1,165 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowall-child/release-card",
+	"version": "1.0.0",
+	"title": "Release Category Card",
+	"category": "releases",
+	"icon": "megaphone",
+	"description": "Displays release category image, title, and description in a customizable card layout.",
+	"keywords": [
+		"release",
+		"category",
+		"card",
+		"grid"
+	],
+	"example": {
+		"attributes": {
+			"categoryColumns": 2,
+			"cardType": "simple",
+			"showCategoryIcon": false,
+			"showCategoryPostsCount": false,
+			"showArticleList": false
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"align": true,
+		"alignWide": true,
+		"html": false,
+		"color": {
+			"text": true,
+			"link": true,
+			"enableContrastChecker": true,
+			"background": true,
+			"gradients": true,
+			"__experimentalSkipSerialization": [
+				"background",
+				"gradients"
+			]
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"shadow": true,
+		"spacing": {
+			"blockGap": true,
+			"margin": false,
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__experimentalSkipSerialization": true
+		}
+	},
+	"textdomain": "knowall-child",
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"blockId": {
+			"type": "string"
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": "release_category"
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"gradient": {
+			"type": "string"
+		},
+		"borderColor": {
+			"type": "string"
+		},
+		"categories": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"categoryColumns": {
+			"type": "number",
+			"default": 2
+		},
+		"categoryAlign": {
+			"type": "string",
+			"default": "left"
+		},
+		"cardType": {
+			"type": "string",
+			"default": "simple"
+		},
+		"showCategoryIcon": {
+			"type": "boolean",
+			"default": false
+		},
+		"categoryIconPosition": {
+			"type": "string",
+			"default": "flex-start"
+		},
+		"showCategoryPostsCount": {
+			"type": "boolean",
+			"default": false
+		},
+		"postsCountPosition": {
+			"type": "string",
+			"default": "after-title"
+		},
+		"showCategoryName": {
+			"type": "boolean",
+			"default": true
+		},
+		"showCategoryDescription": {
+			"type": "boolean",
+			"default": true
+		},
+		"showArticleList": {
+			"type": "boolean",
+			"default": false
+		},
+		"numArticles": {
+			"type": "number",
+			"default": 5
+		},
+		"showViewAllLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"useGlobalSorting": {
+			"type": "boolean",
+			"default": true
+		},
+		"ignoreCategoryContext": {
+			"type": "boolean",
+			"default": false
+		},
+		"articleSortBy": {
+			"type": "string",
+			"default": "date"
+		},
+		"articleSortOrder": {
+			"type": "string",
+			"default": "desc"
+		},
+		"headingLevel": {
+			"type": "number",
+			"default": 4
+		},
+		"style": {
+			"type": "object",
+			"default": {
+				"spacing": {
+					"padding": "1rem"
+				}
+			}
+		}
+	}
+}

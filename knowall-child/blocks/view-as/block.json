@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowall-child/view-as",
+	"version": "1.0.0",
+	"title": "Viewing As Switcher",
+	"category": "releases",
+	"icon": "visibility",
+	"description": "Lets a user preview the site as a role at or below their own. Hidden from visitors and from users with no lower role.",
+	"keywords": [ "role", "preview", "viewing", "switcher", "impersonate" ],
+	"example": {},
+	"supports": {
+		"html": false,
+		"align": false,
+		"spacing": {
+			"margin": true,
+			"padding": false
+		}
+	},
+	"textdomain": "knowall-child",
+	"editorScript": "file:./editor.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

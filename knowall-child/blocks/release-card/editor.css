@@ -1,0 +1,79 @@
+/**
+ * Release Category Card - editor-only styles.
+ * The card rendering itself comes from style.css, which loads in the canvas too.
+ */
+
+/* category picker in the inspector sidebar */
+.release-card-picker {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.release-card-picker__help {
+	margin: 0 0 12px;
+	font-size: 12px;
+	font-style: normal;
+	color: #757575;
+}
+
+.release-card-picker__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 0;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.release-card-picker__row:last-child {
+	border-bottom: 0;
+}
+
+/* keep the checkbox label from pushing the arrows off the row */
+.release-card-picker__row .components-base-control {
+	flex: 1 1 auto;
+	min-width: 0;
+	margin-bottom: 0;
+}
+
+.release-card-picker__row .components-checkbox-control__label {
+	overflow-wrap: anywhere;
+}
+
+.release-card-picker__actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 2px;
+}
+
+/* placeholder when the server render returns nothing */
+.release-card-empty {
+	padding: 2.5rem 1.5rem;
+	text-align: center;
+	border: 1px dashed #c3c4c7;
+	border-radius: 2px;
+	background: #f6f7f7;
+	color: #50575e;
+}
+
+.release-card-empty p {
+	margin: 0;
+}
+
+.release-card-empty__hint {
+	margin-top: 0.5em !important;
+	font-size: 12px;
+	color: #757575;
+}
+
+/* the whole card is a link on the frontend - neutralize that in the canvas so
+   clicking a card selects the block instead of trying to navigate */
+.editor-styles-wrapper .release-categories-list__item,
+.editor-styles-wrapper .release-categories-list__item-header,
+.editor-styles-wrapper .release-list a,
+.editor-styles-wrapper .release-category__view-all {
+	pointer-events: none;
+	cursor: default;
+}

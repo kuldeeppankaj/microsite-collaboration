@@ -1,0 +1,340 @@
+/**
+ * "Viewing as" role switcher.
+ *
+ * A pill group in the site header: a small uppercase label, then one rounded
+ * button per role, lowest privilege first. The active role is filled; the rest
+ * are outlined.
+ */
+
+.company-view-as {
+	/* a <details> defaults to display:block - inline-flex is what makes the
+	   label and pills sit on one row */
+	--va-border: #e3e6ea;
+	--va-text: #6b7280;
+	--va-active-bg: #2563eb;
+	--va-active-text: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 8px 14px;
+	border: 1px solid var(--va-border);
+	border-radius: 10px;
+	background: #ffffff;
+	font-size: 13px;
+	line-height: 1;
+}
+
+.company-view-as__label {
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+	color: var(--va-text);
+	white-space: nowrap;
+}
+
+.company-view-as__options {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+/* one pill per role */
+.company-view-as__option {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 46px;
+	padding: 7px 14px;
+	border: 1px solid var(--va-border);
+	border-radius: 99px;
+	background: #ffffff;
+	color: #374151;
+	font-size: 13px;
+	line-height: 1;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.company-view-as__option {
+		transition: background-color 0.12s ease-in-out, border-color 0.12s ease-in-out, color 0.12s ease-in-out;
+	}
+}
+
+/* the theme underlines links inside content areas - not these */
+body .company-view-as__option,
+body .company-view-as__option:hover,
+body .company-view-as__option:focus,
+body .company-view-as__option:visited {
+	text-decoration: none;
+}
+
+.company-view-as__option:hover {
+	border-color: #c9ccd1;
+	background: #f8f9fa;
+	color: #111827;
+}
+
+.company-view-as__option:focus-visible {
+	outline: 2px solid var(--va-active-bg);
+	outline-offset: 2px;
+}
+
+/* the role currently in effect */
+.company-view-as__option.is-current {
+	border-color: var(--va-active-bg);
+	background: var(--va-active-bg);
+	color: var(--va-active-text);
+	font-weight: 500;
+}
+
+body .company-view-as__option.is-current:hover {
+	background: var(--va-active-bg);
+	color: var(--va-active-text);
+}
+
+/* shown only while previewing a role other than the user's own */
+.company-view-as__reset {
+	font-size: 12px;
+	color: var(--va-text);
+	text-decoration: underline;
+	white-space: nowrap;
+}
+
+body .company-view-as__reset:hover {
+	color: #111827;
+	text-decoration: underline;
+}
+
+/**
+* While a preview is active the whole control is tinted, so it is obvious the
+* page is not being seen as the user's own role.
+*/
+.company-view-as--active {
+	border-color: #f0c36d;
+	background: #fffbf0;
+}
+
+/* ---------- desktop: the <details> behaves as a plain row ---------- */
+
+/**
+* The markup is a disclosure widget so mobile can be a dropdown with no
+* JavaScript. On desktop that behaviour has to be fully neutralised - and
+* `display: contents` alone is not enough: a closed <details> hides its panel
+* regardless of how the summary is styled, and CSS cannot force it open.
+*
+* So the panel is shown unconditionally here, and the summary is made
+* non-interactive with pointer-events so a click cannot toggle the element
+* shut. The result is a flat row that ignores the open state entirely.
+*/
+.company-view-as__summary {
+	display: contents;
+	cursor: default;
+	list-style: none;
+	/* the element is rendered open; a stray click must not collapse the row.
+	   view.js also preventDefaults the click for keyboard activation. */
+	pointer-events: none;
+}
+
+.company-view-as__summary::-webkit-details-marker,
+.company-view-as__summary::marker {
+	display: none;
+	content: "";
+}
+
+/**
+* Shown whether the <details> is open or closed, so the pills are always
+* visible on desktop.
+*/
+.company-view-as__panel {
+	display: contents;
+}
+
+/* the closed-state role and chevron are mobile only */
+.company-view-as__current,
+.company-view-as__chevron {
+	display: none;
+}
+
+/* the pills are still links, so restore their own interactivity */
+.company-view-as__option,
+.company-view-as__reset {
+	pointer-events: auto;
+}
+
+/* ---------- mobile: a real dropdown ---------- */
+
+@media (max-width: 900px) {
+	/**
+	* Header order. The template renders logo, navigation, switcher - so the
+	* switcher would sit on the far right next to the hamburger. Flex order
+	* moves it to the middle and pushes the navigation last, without editing
+	* the template part.
+	*/
+	.site-header-banner > header {
+		align-items: center;
+		flex-wrap: nowrap !important;
+		gap: 10px;
+	}
+
+	.site-header-banner > header > .wp-block-site-logo {
+		order: 1;
+		flex: 0 1 auto;
+		min-width: 0;
+	}
+
+	.site-header-banner > header > .wp-block-knowall-child-view-as {
+		order: 2;
+		flex: 0 0 auto;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	/* the hamburger last, hard right */
+	.site-header-banner > header > .wp-block-navigation {
+		order: 3;
+		flex: 0 0 auto !important;
+		width: auto !important;
+		margin-left: 0;
+	}
+
+	/* the control becomes a self-contained dropdown */
+	.company-view-as {
+		position: relative;
+		display: block;
+		width: auto;
+		padding: 0;
+		border: 0;
+		background: none;
+	}
+
+	/* the closed state: a single compact pill */
+	.company-view-as__summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 7px 12px;
+		border: 1px solid var(--va-border);
+		border-radius: 99px;
+		background: #ffffff;
+		cursor: pointer;
+		white-space: nowrap;
+		/* interactive again here - this is the dropdown trigger */
+		pointer-events: auto;
+	}
+
+	.company-view-as--active .company-view-as__summary {
+		border-color: #f0c36d;
+		background: #fffbf0;
+	}
+
+	.company-view-as__summary:focus-visible {
+		outline: 2px solid var(--va-active-bg);
+		outline-offset: 2px;
+	}
+
+	/* the label shrinks to a caption above the role */
+	.company-view-as__label {
+		font-size: 10px;
+		letter-spacing: 0.06em;
+	}
+
+	.company-view-as__current {
+		display: inline;
+		font-size: 13px;
+		font-weight: 500;
+		color: #111827;
+	}
+
+	.company-view-as__chevron {
+		display: inline-flex;
+		align-items: center;
+	}
+
+	.company-view-as__chevron svg {
+		width: 14px;
+		height: 14px;
+		fill: var(--va-text);
+		display: block;
+	}
+
+	.company-view-as[open] .company-view-as__chevron svg {
+		transform: rotate(180deg);
+	}
+
+	/**
+	* The open panel floats over the page rather than pushing the header taller.
+	* Centred on the trigger, and clamped so it cannot overflow a narrow screen.
+	*/
+	/**
+	* Only laid out once open. A closed <details> hides the panel natively, so
+	* no :not([open]) rule is needed - but the desktop `display: contents` must
+	* be replaced with a real box for the floating panel to position.
+	*/
+	.company-view-as[open] .company-view-as__panel {
+		display: block;
+		position: absolute;
+		top: calc(100% + 6px);
+		left: 50%;
+		transform: translateX(-50%);
+		z-index: 100;
+		min-width: 150px;
+		max-width: min(80vw, 260px);
+		padding: 8px;
+		box-sizing: border-box;
+		border: 1px solid var(--va-border);
+		border-radius: 10px;
+		background: #ffffff;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+	}
+
+	/* stacked, so each role is a full-width tap target */
+	.company-view-as__options {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 4px;
+	}
+
+	.company-view-as__option {
+		justify-content: flex-start;
+		min-width: 0;
+		padding: 9px 12px;
+		border-radius: 8px;
+		font-size: 13px;
+	}
+
+	.company-view-as__reset {
+		display: block;
+		margin-top: 6px;
+		padding-top: 6px;
+		border-top: 1px solid var(--va-border);
+		text-align: center;
+	}
+}
+
+/* very narrow screens: drop the caption, keep the role visible */
+@media (max-width: 400px) {
+	.company-view-as__label {
+		display: none;
+	}
+}
+
+/**
+* Status-only display, for a user at the bottom of the hierarchy.
+*
+* An Agent has no role below them to preview, so the control shows their role
+* without offering a switch. The pill is a span rather than a link, so it must
+* not invite a click.
+*/
+.company-view-as--status-only .company-view-as__option {
+	cursor: default;
+}
+
+.company-view-as--status-only .company-view-as__option:hover {
+	border-color: var(--va-active-bg);
+	background: var(--va-active-bg);
+	color: var(--va-active-text);
+}

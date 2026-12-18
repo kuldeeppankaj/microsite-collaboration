@@ -1,0 +1,130 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowall-child/site-search",
+	"version": "1.0.0",
+	"title": "Site Search",
+	"category": "releases",
+	"icon": "search",
+	"description": "Search everything on the site - articles, releases, pages, posts, categories and tags - with live suggestions grouped by type.",
+	"keywords": [ "search", "find", "live search", "autocomplete", "everything" ],
+	"example": {},
+	"attributes": {
+		"blockId": {
+			"type": "string"
+		},
+		"inputplaceholder": {
+			"type": "string",
+			"default": "Search everything..."
+		},
+		"displaysearchicon": {
+			"type": "boolean",
+			"default": true
+		},
+		"searchiconcolor": {
+			"type": "string",
+			"default": "#B6B6B6"
+		},
+		"searchiconbgcolor": {
+			"type": "string",
+			"default": "transparent"
+		},
+		"displaytypefilter": {
+			"type": "boolean",
+			"default": true
+		},
+		"typeplaceholder": {
+			"type": "string",
+			"default": "All types"
+		},
+		"displayexcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"displaygroupheadings": {
+			"type": "boolean",
+			"default": true
+		},
+		"includeterms": {
+			"type": "boolean",
+			"default": true
+		},
+		"resultsPerGroup": {
+			"type": "number",
+			"default": 5
+		},
+		"searchTriggerLength": {
+			"type": "number",
+			"default": 2
+		},
+		"fontSize": {
+			"type": "string",
+			"default": "small"
+		},
+		"style": {
+			"type": "object",
+			"default": {
+				"spacing": {
+					"padding": {
+						"top": "1rem",
+						"bottom": "1rem"
+					}
+				},
+				"border": {
+					"width": "1px",
+					"style": "solid",
+					"color": "#000000",
+					"radius": "30px"
+				},
+				"color": {
+					"background": "#ffffff"
+				}
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"background": true,
+			"enableContrastChecker": true,
+			"gradients": true,
+			"text": true,
+			"defaultValues": {
+				"background": "#ffffff"
+			}
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"__experimentalDefaultControls": {
+				"padding": true
+			}
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true,
+			"fontFamily": true,
+			"fontStyle": true,
+			"fontWeight": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true,
+			"__defaultValues": {
+				"width": "1px",
+				"style": "solid",
+				"color": "#000000"
+			}
+		},
+		"shadow": true
+	},
+	"textdomain": "knowall-child",
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

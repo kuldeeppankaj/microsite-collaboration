@@ -1,0 +1,68 @@
+/**
+ * Release category meta field styling: image preview, inline SVG preview and
+ * the Image column in the Release Categories list table.
+ */
+
+/* image preview on the add/edit term screens */
+.release-meta-image-preview {
+	display: block;
+	width: 100px;
+	height: 100px;
+	max-width: 100px;
+	object-fit: cover;
+	margin: 0 0 10px;
+	padding: 4px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+}
+
+/* inline SVG preview sits alongside the image preview */
+.release-svg-preview {
+	margin: 0 0 10px;
+}
+
+.release-svg-preview:empty {
+	display: none;
+}
+
+.release-svg-preview svg {
+	width: 64px;
+	height: 64px;
+	fill: none;
+}
+
+/* Image column in the list table */
+.column-release_category_image {
+	width: 60px;
+	text-align: center;
+}
+
+.release-cat-thumb {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	vertical-align: middle;
+}
+
+.release-cat-thumb--svg svg {
+	width: 28px;
+	height: 28px;
+	fill: none;
+}
+
+.release-cat-thumb__img {
+	width: 40px;
+	height: 40px;
+	object-fit: cover;
+	border-radius: 2px;
+}
+
+/* placeholder makes it obvious which categories still need an image */
+.release-cat-thumb--empty {
+	border: 1px dashed #c3c4c7;
+	border-radius: 2px;
+	background: #f6f7f7;
+}

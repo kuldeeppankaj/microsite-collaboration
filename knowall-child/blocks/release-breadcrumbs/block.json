@@ -1,0 +1,90 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "knowall-child/release-breadcrumbs",
+	"version": "1.0.0",
+	"title": "Release Breadcrumbs",
+	"category": "releases",
+	"icon": "menu-alt",
+	"description": "Show a breadcrumb trail so readers can navigate back through your releases.",
+	"keywords": [
+		"breadcrumb",
+		"release",
+		"navigation",
+		"trail"
+	],
+	"example": {},
+	"supports": {
+		"anchor": true,
+		"align": true,
+		"alignWide": true,
+		"color": {
+			"text": false,
+			"link": true,
+			"enableContrastChecker": true,
+			"background": true,
+			"gradients": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"shadow": true,
+		"spacing": {
+			"blockGap": false,
+			"margin": false,
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	},
+	"textdomain": "knowall-child",
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"render": "file:./render.php",
+	"attributes": {
+		"blockId": {
+			"type": "string"
+		},
+		"taxonomy": {
+			"type": "string",
+			"default": "release_category"
+		},
+		"fontSize": {
+			"type": "string",
+			"default": "medium"
+		},
+		"showHomeLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"homeText": {
+			"type": "string",
+			"default": "Home"
+		},
+		"showArchiveLink": {
+			"type": "boolean",
+			"default": true
+		},
+		"archiveText": {
+			"type": "string",
+			"default": ""
+		},
+		"archivePageId": {
+			"type": "number",
+			"default": 0
+		},
+		"showCurrentItem": {
+			"type": "boolean",
+			"default": true
+		},
+		"style": {
+			"type": "object"
+		}
+	}
+}

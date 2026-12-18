@@ -1,0 +1,245 @@
+/**
+ * Release Breadcrumbs - frontend styles (also loaded in the editor canvas).
+ *
+ * GENERATED from the Heroic KB breadcrumb stylesheet:
+ *   plugins/ht-knowledge-base/blocks/v2/build/kb-breadcrumbs/style-index.css
+ *
+ * The ONLY change is the class prefix rename:
+ *   .wp-block-heroickb-category-breadcrumb -> .release-breadcrumbs
+ *   .heroickb-breadcrumb-wrap              -> .release-breadcrumb-wrap
+ *   .heroickb-breadcrumb                   -> .release-breadcrumb
+ *
+ * Every declaration - colours (all `inherit`), the U+203A separator glyph,
+ * spacing, the has-link-color rules - is the plugin's, verbatim. Do not
+ * hand-tune values here; re-generate if the plugin's stylesheet changes.
+ *
+ * Two rules are appended at the end for this theme specifically: knowall
+ * styles list items inside content areas, which would otherwise put bullets
+ * and markers on the crumbs.
+ */
+
+.release-breadcrumbs {
+	margin:0;
+	padding:0;
+	margin-block-start:0 !important;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap {
+	overflow:hidden;
+	box-sizing:border-box;
+	width:100%;
+}
+
+@media (max-width: 768px) {
+	.release-breadcrumbs .release-breadcrumb-wrap:hover,
+	.release-breadcrumbs .release-breadcrumb-wrap:focus-within {
+		overflow-x:auto;
+	}
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap nav:not(:last-child) {
+	margin-bottom:.5rem;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb {
+	display:flex;
+	flex-wrap:nowrap;
+	list-style:none;
+	margin:0;
+	padding:0;
+	color:inherit;
+	min-width:-moz-max-content;
+	min-width:max-content;
+	white-space:nowrap;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li {
+	padding:0;
+	margin:0;
+	display:inline-flex;
+	align-items:center;
+	font-size:inherit;
+	line-height:1.2;
+	border:none;
+	background:none;
+	box-shadow:none;
+	white-space:nowrap;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a {
+	margin-right:.4rem;
+	text-decoration:none;
+	color:inherit;
+	display:inline-block;
+	border:none;
+	background:none;
+	box-shadow:none;
+	padding:0;
+	white-space:nowrap;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a:hover {
+	text-decoration:underline;
+	border:none;
+	background:none;
+	box-shadow:none;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a:focus {
+	outline:1px dotted currentColor;
+	outline-offset:2px;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li span {
+	color:inherit;
+	font-size:inherit;
+	line-height:1.2;
+	white-space:nowrap;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li:not(:last-child)::after {
+	content:"›";
+	margin:0 .4rem 0 0;
+	color:inherit;
+	font-size:inherit;
+	border:none;
+	background:none;
+	box-shadow:none;
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li:last-child span[aria-current=page] {
+	color:inherit;
+	font-weight:inherit;
+}
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li {
+	border:none;
+	background:none;
+	box-shadow:none;
+}
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a {
+	border:none;
+	background:none;
+	box-shadow:none;
+	padding:0;
+	margin-right:.4rem;
+}
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a:hover {
+	border:none;
+	background:none;
+	box-shadow:none;
+}
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li::after {
+	border:none;
+	background:none;
+	box-shadow:none;
+}
+
+.release-breadcrumbs.has-link-color .release-breadcrumb-wrap .release-breadcrumb li a {
+	color:var(--wp--style--color--link, currentColor);
+}
+
+.release-breadcrumbs.has-link-color .release-breadcrumb-wrap .release-breadcrumb li a:hover {
+	color:var(--wp--style--color--link, currentColor);
+	opacity:.8;
+}
+
+.release-breadcrumbs.has-link-color .release-breadcrumb-wrap .release-breadcrumb li:not(:last-child)::after {
+	color:var(--wp--style--color--link, currentColor);
+}
+
+.release-breadcrumbs.has-link-color .release-breadcrumb-wrap .release-breadcrumb li:last-child span[aria-current=page] {
+	color:var(--wp--style--color--link, currentColor);
+}
+
+.release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a:hover {
+	color:var(--wp--custom--link--hover-color, var(--wp--style--color--link, currentColor));
+}
+
+/* --- knowall-specific: strip the theme's content-area list styling --- */
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li {
+	list-style: none;
+}
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li::before {
+	content: none;
+}
+
+/**
+* ---------------------------------------------------------------------------
+* Theme overrides, copied from knowall/css/style-blocks.css
+*
+* The KB breadcrumb's real appearance does NOT come from the plugin block's
+* own stylesheet - the theme overrides it, and that is what produces the teal
+* SVG arrow and grey text seen on KB pages. These rules are that theme block,
+* verbatim, with .wp-block-heroickb-category-breadcrumb renamed to
+* .release-breadcrumbs and .heroickb-breadcrumb to .release-breadcrumb.
+*
+* The !important flags are the theme's own; they are needed here for the same
+* reason - to beat the block stylesheet's `inherit` values above.
+* ---------------------------------------------------------------------------
+*/
+
+.release-breadcrumbs .release-breadcrumb {
+	list-style: none !important;
+	margin: 0 0 5px !important;
+	padding: 0 !important;
+	letter-spacing: 0 !important;
+	font-size: 14px !important;
+	color: #5c5c5c !important;
+}
+
+.release-breadcrumbs .release-breadcrumb:last-child {
+	margin-bottom: 0 !important;
+}
+
+.release-breadcrumbs .release-breadcrumb li {
+	display: inline-block !important;
+	margin: 0 0 5px 0 !important;
+	vertical-align: middle !important;
+}
+
+.release-breadcrumbs .release-breadcrumb li:last-child {
+	color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.release-breadcrumbs .release-breadcrumb a {
+	color: #5c5c5c !important;
+	text-decoration: none !important;
+}
+
+.release-breadcrumbs .release-breadcrumb a:hover {
+	text-decoration: none !important;
+}
+
+/* the arrow: a 12px chevron drawn as a mask, tinted with the primary colour */
+.release-breadcrumbs .release-breadcrumb li a {
+	margin-right: 0 !important;
+}
+
+body .release-breadcrumbs .release-breadcrumb-wrap .release-breadcrumb li a {
+	margin-right: 0 !important;
+}
+
+.release-breadcrumbs .release-breadcrumb li:not(:last-child)::after {
+	content: "" !important;
+	display: inline-block !important;
+	width: 12px !important;
+	height: 12px !important;
+	margin: 0 2px !important;
+	position: relative !important;
+	top: 1px !important;
+	background-color: var(--wp--preset--color--primary, #00b4b3) !important;
+	-webkit-mask-image: url("data:image/svg+xml;charset=UTF-8, %3Csvg xmlns='http://www.w3.org/2000/svg' height='12' width='12' viewBox='0 0 16 16'%3E%3Cpath d='M6 13.4L4.6 12 8.6 8 4.6 4 6 2.6 11.4 8z'/%3E%3C/svg%3E") !important;
+	mask-image: url("data:image/svg+xml;charset=UTF-8, %3Csvg xmlns='http://www.w3.org/2000/svg' height='12' width='12' viewBox='0 0 16 16'%3E%3Cpath d='M6 13.4L4.6 12 8.6 8 4.6 4 6 2.6 11.4 8z'/%3E%3C/svg%3E") !important;
+	-webkit-mask-repeat: no-repeat !important;
+	mask-repeat: no-repeat !important;
+	-webkit-mask-position: center !important;
+	mask-position: center !important;
+	-webkit-mask-size: contain !important;
+	mask-size: contain !important;
+}

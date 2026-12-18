@@ -1,0 +1,106 @@
+/*
+Theme Name:     KnowAll Child Theme
+Theme URI: 		http://herothemes.com/
+Description:    Child theme for KnowAll 
+Author: 		HeroThemes
+Author URI: 	http://herothemes.com
+Template:       knowall
+Version:        1.0.0
+*/
+
+/* ------- Insert custom styles below this line ------- */
+
+body.ht-fse-mode .wp-block-heroickb-category-card .heroickb-categories-list__item-post-excerpt, body.ht-fse-mode .wp-block-heroickb-category-card .heroickb-categories-list__item-post-excerpt-entry, body.ht-fse-mode .wp-block-heroickb-category-card .heroickb-category-card__description, body.ht-fse-mode .wp-block-heroickb-category-card .hkb-category__description, .editor-styles-wrapper .wp-block-heroickb-category-card .heroickb-categories-list__item-post-excerpt, .editor-styles-wrapper .wp-block-heroickb-category-card .heroickb-categories-list__item-post-excerpt-entry, .editor-styles-wrapper .wp-block-heroickb-category-card .heroickb-category-card__description, .editor-styles-wrapper .wp-block-heroickb-category-card .hkb-category__description {
+    font-size: 15px;
+    line-height: 25px;
+    color: #8a8a8a;
+    margin: 3px 0 0;
+    padding-bottom: 6px;
+}
+
+span.wp-block-navigation-item__label {    
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+
+}
+span.wp-block-navigation-item__label:hover  {
+    color: #F96118;
+}
+
+.wp-theme-knowall .footer-nav a, .wp-theme-knowall .footer-nav a span {
+    color: #fff;
+    text-decoration: none !important;
+}
+
+p.has-text-align-center.site-footer__copyright.wp-block-paragraph {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+}
+span.wp-block-navigation-item__label {
+    color: #000;
+}
+
+.site-header-banner .wp-block-navigation-item a:hover, .site-header-banner .wp-block-navigation-item .wp-block-navigation-item__content:hover {
+    background: transparent !important;
+}
+ul.wp-block-navigation__container.has-text-color.has-black-color.is-responsive.items-justified-left.header-menu-position.wp-block-navigation {
+    justify-content: center;
+}
+.document-library__list .document-library__item{
+    margin-top: 0 !important;
+}
+
+input#site-search-f6d11576-input::placeholder {
+    color: #353535 !important;
+}
+input#site-search-f6d11576-input {
+    color: #000 !important;
+}
+.wp-block-knowall-child-site-search .heroickb-sb-inputwrapper__btn svg path {
+    fill: #353535 !important;
+}
+input#site-search-ec4c02fd-input::placeholder {
+    color: #353535 !important;
+}
+input#site-search-ec4c02fd-input {
+    color: #000 !important;
+}
+input#site-search-21dc6efb-input::placeholder {
+    color: #353535 !important;
+}
+input#site-search-21dc6efb-input {
+    color: #000 !important;
+}
+input#site-search-5c6e57e4-input::placeholder {
+    color: #353535 !important;
+}
+input#site-search-5c6e57e4-input {
+    color: #000 !important;
+}
+input#site-search-a6e17c9c-input::placeholder {
+    color: #353535 !important;
+
+}
+input#site-search-a6e17c9c-input {
+    color: #000 !important;
+}
+a:where(:not(.wp-element-button)) {
+    color: #2563eb;
+}
+:root :where(a:where(:not(.wp-element-button)):hover) {
+    color: #F96118;
+}
+.wp-elements-73ed1fe083e88a20cf417f65e72305ca a:where(:not(.wp-element-button)):hover {
+    color: #1c3c6c !important;
+}
+
+span.site-name-highlight {
+    color: #fff !important;
+    text-decoration:none;
+}
+span.site-name-highlight:hover {
+    color: #fff !important;
+    text-decoration:none;
+}
